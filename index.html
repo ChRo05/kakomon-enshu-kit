@@ -49,8 +49,16 @@ thead th{background:var(--soft)}
 .jbadge-ic{width:22px;height:18px}.jbadge-bar{width:1.5px;height:18px;background:var(--ink)}.jbadge-text{font-weight:bold;font-size:13px;white-space:nowrap}
 footer{margin:40px 0 20px;padding-top:12px;border-top:2px solid var(--line)}
 @media (max-width:680px){.exams,.steps{grid-template-columns:1fr}.toc{columns:1}.hero{grid-template-columns:1fr}.hero svg{margin:0 auto}.shot.wide img{min-width:620px}h1{font-size:25px}}
-@media print{body{background:#fff}.shot,.nums,.exam{break-inside:avoid}}
-</style></head><body><main><header><div class="jbadge" role="img" aria-label="学習教材コンテンツ事務局"><svg class="jbadge-ic" viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3c3-1.6 6.5-1.6 10 .6V19c-3.5-2.2-7-2.2-10-.6z M13 3.6c3.5-2.2 7-2.2 10-.6v15.4c-3-1.6-6.5-1.6-10 .6z" fill="currentColor"/></svg><span class="jbadge-bar" aria-hidden="true"></span><span class="jbadge-text" aria-hidden="true">学習教材コンテンツ事務局</span></div><h1>過去問演習キット</h1>
+.move{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:10}
+.move[hidden]{display:none}
+.move button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:56px;height:52px;padding:0;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font:bold 15px/1.2 var(--font);cursor:pointer;touch-action:manipulation}
+.move svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.move .up{background:var(--accent);color:var(--on)}
+.move [aria-disabled=true]{opacity:.4;cursor:default}
+.move button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.has-move{padding-bottom:92px}
+@media print{body{background:#fff}.shot,.nums,.exam{break-inside:avoid}.move{display:none}}
+</style></head><body><main class="has-move"><header><div class="jbadge" role="img" aria-label="学習教材コンテンツ事務局"><svg class="jbadge-ic" viewBox="0 0 24 20" aria-hidden="true"><path d="M1 3c3-1.6 6.5-1.6 10 .6V19c-3.5-2.2-7-2.2-10-.6z M13 3.6c3.5-2.2 7-2.2 10-.6v15.4c-3-1.6-6.5-1.6-10 .6z" fill="currentColor"/></svg><span class="jbadge-bar" aria-hidden="true"></span><span class="jbadge-text" aria-hidden="true">学習教材コンテンツ事務局</span></div><h1>過去問演習キット</h1>
 <p class="lead">ITパスポート・基本情報・応用情報の過去問を、くり返し解いて記録するGoogleスプレッドシートです。同じ回を10周まで記録でき、弱い分野が分かります。</p></header>
 <h2 id="get" style="margin-top:20px">試験を選ぶ</h2>
 <div class="exams"><section class="exam"><span class="k">IP</span><h3>ITパスポート</h3>
@@ -95,4 +103,27 @@ footer{margin:40px 0 20px;padding-top:12px;border-top:2px solid var(--line)}
 <li>IPA「シラバス」IP Ver.1.6.5／FE Ver.1.9.2／AP Ver.1.7.2 <a class="url" href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">https://www.ipa.go.jp/shiken/syllabus/gaiyou.html</a></li>
 <li>IPA「2027年度以降の試験制度について」（2026-12-22）<a class="url" href="https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html">https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html</a></li>
 <li>IPA「ITパスポート試験専用サイト終了のお知らせ」（2026-12-24）<a class="url" href="https://www.ipa.go.jp/news/2026/shiken_20261224.html">https://www.ipa.go.jp/news/2026/shiken_20261224.html</a></li></ul><footer><p class="muted">配布元：学習教材コンテンツ事務局　制作：個人開発　無料　第1版（2026-12-24）</p>
-<p class="muted">過去問題はIPA（独立行政法人 情報処理推進機構）が公開しているものです。問題文は載せていません。このキットは、IPAが作成・承認・推薦したものではありません。</p></footer></main></body></html>
+<p class="muted">過去問題はIPA（独立行政法人 情報処理推進機構）が公開しているものです。問題文は載せていません。このキットは、IPAが作成・承認・推薦したものではありません。</p></footer></main><nav class="move" id="move" aria-label="画面の移動" hidden>
+<button type="button" id="mv-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>戻る</button>
+<button type="button" id="mv-fwd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>進む</button>
+<button type="button" id="mv-up" class="up" aria-label="上へ（ページの一番上に戻る）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上へ</button></nav>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},bar=$('move'),back=$('mv-back'),fwd=$('mv-fwd'),nav=window.navigation;
+  function can(b){return nav?(b===back?nav.canGoBack:nav.canGoForward):(b===fwd||history.length>1)}
+  function draw(){
+    back.setAttribute('aria-disabled',!can(back));fwd.setAttribute('aria-disabled',!can(fwd));
+    bar.hidden=!(window.scrollY>200||(nav&&nav.canGoForward));
+  }
+  back.onclick=function(){if(can(back))history.back()};
+  fwd.onclick=function(){if(can(fwd))history.forward()};
+  $('mv-up').onclick=function(){
+    window.scrollTo(0,0);
+    var h=document.querySelector('h1');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});
+  };
+  window.addEventListener('scroll',draw,{passive:true});
+  ['pageshow','popstate','hashchange'].forEach(function(e){window.addEventListener(e,draw)});
+  if(nav)nav.addEventListener('currententrychange',draw);
+  draw();
+})();
+</script></body></html>

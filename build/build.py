@@ -82,8 +82,43 @@ thead th{background:var(--soft)}
 .jbadge-ic{width:22px;height:18px}.jbadge-bar{width:1.5px;height:18px;background:var(--ink)}.jbadge-text{font-weight:bold;font-size:13px;white-space:nowrap}
 footer{margin:40px 0 20px;padding-top:12px;border-top:2px solid var(--line)}
 @media (max-width:680px){.exams,.steps{grid-template-columns:1fr}.toc{columns:1}.hero{grid-template-columns:1fr}.hero svg{margin:0 auto}.shot.wide img{min-width:620px}h1{font-size:25px}}
-@media print{body{background:#fff}.shot,.nums,.exam{break-inside:avoid}}
+.move{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;padding:6px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:10}
+.move[hidden]{display:none}
+.move button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:56px;height:52px;padding:0;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font:bold 15px/1.2 var(--font);cursor:pointer;touch-action:manipulation}
+.move svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.move .up{background:var(--accent);color:var(--on)}
+.move [aria-disabled=true]{opacity:.4;cursor:default}
+.move button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.has-move{padding-bottom:92px}
+@media print{body{background:#fff}.shot,.nums,.exam{break-inside:avoid}.move{display:none}}
 """
+
+# 画面の右下に出す「戻る・進む・上へ」のボタン。下へ動かすと出る。
+# 戻る・進むは、ブラウザの戻る・進むと同じ動き。行き先がないときは薄くして押せなくする
+MOVE = """<nav class="move" id="move" aria-label="画面の移動" hidden>
+<button type="button" id="mv-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>戻る</button>
+<button type="button" id="mv-fwd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>進む</button>
+<button type="button" id="mv-up" class="up" aria-label="上へ（ページの一番上に戻る）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>上へ</button></nav>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},bar=$('move'),back=$('mv-back'),fwd=$('mv-fwd'),nav=window.navigation;
+  function can(b){return nav?(b===back?nav.canGoBack:nav.canGoForward):(b===fwd||history.length>1)}
+  function draw(){
+    back.setAttribute('aria-disabled',!can(back));fwd.setAttribute('aria-disabled',!can(fwd));
+    bar.hidden=!(window.scrollY>200||(nav&&nav.canGoForward));
+  }
+  back.onclick=function(){if(can(back))history.back()};
+  fwd.onclick=function(){if(can(fwd))history.forward()};
+  $('mv-up').onclick=function(){
+    window.scrollTo(0,0);
+    var h=document.querySelector('h1');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});
+  };
+  window.addEventListener('scroll',draw,{passive:true});
+  ['pageshow','popstate','hashchange'].forEach(function(e){window.addEventListener(e,draw)});
+  if(nav)nav.addEventListener('currententrychange',draw);
+  draw();
+})();
+</script>"""
 
 
 def font(size):
@@ -125,7 +160,7 @@ def a(url, text=None):
 
 def page(title, desc, body):
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><style>{CSS}</style></head><body><main>{body}</main></body></html>'''
+<title>{title}</title><meta name="description" content="{desc}"><style>{CSS}</style></head><body><main class="has-move">{body}</main>{MOVE}</body></html>'''
 
 
 DASH = shot('dash_left.png', 'ダッシュボードの左側。総解答数1,200、正答率57.8％、強みTOP3と弱みTOP3の表。', (0, 0, 739, 530),
