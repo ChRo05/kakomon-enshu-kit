@@ -16,7 +16,7 @@ IMG = ROOT / 'img'
 VERSION = '第1版（2026-12-24）'
 SITE = 'https://chro05.github.io/kakomon-enshu-kit/'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScc8aeD2O2WllbiL-9x0CGONno0zWmZpktqu58d9pOdCABObQ/viewform'
-YOUTUBE = ''  # 紹介動画のID。YouTubeに上げたら入れて、作り直す
+YOUTUBE = 'Mq6Xfc0Y2s8'  # 紹介動画のID。YouTubeに上げたら入れて、作り直す
 NEWS = 'https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html'
 IPNEWS = 'https://www.ipa.go.jp/news/2026/shiken_20261224.html'
 SHEET = 'https://docs.google.com/spreadsheets/d/'
@@ -181,7 +181,7 @@ def index():
 <p class="n">{e['kai']}・{e['n']}問</p><p class="muted">{e['extra'] or '&nbsp;'}</p><div class="sp"></div>
 <a class="btn" href="{SHEET}{e['id']}/copy" target="_blank" rel="noopener">コピーを作成</a>
 <a class="sub-a" href="{SHEET}{e['id']}/preview" target="_blank" rel="noopener">先に中を見る</a></section>''' for e in EXAMS)
-    video = (f'<h2 id="video">紹介動画</h2><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{YOUTUBE}?cc_load_policy=1" title="過去問演習キットの紹介動画" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
+    video = (f'<h2 id="video">紹介動画</h2><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{YOUTUBE}" title="過去問演習キットの紹介動画" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
              if YOUTUBE else '')
     body = f'''<header>{BADGE}<h1>過去問演習キット</h1>
 <p class="lead">ITパスポート・基本情報・応用情報の過去問を、くり返し解いて記録するGoogleスプレッドシートです。同じ回を10周まで記録でき、弱い分野が分かります。</p></header>
