@@ -19,6 +19,8 @@ FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScc8aeD2O2WllbiL-9x0CGONno0zWmZ
 YOUTUBE = 'Mq6Xfc0Y2s8'  # 紹介動画のID。YouTubeに上げたら入れて、作り直す
 NEWS = 'https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html'
 IPNEWS = 'https://www.ipa.go.jp/news/2026/shiken_20261224.html'
+# ITパスポートの新しい申込サイト（2027-01-07に開く予定）。開いたら「問題PDFの場所」の文字をリンクに戻す
+# https://itee.ipa.go.jp/exam/user/public/
 SHEET = 'https://docs.google.com/spreadsheets/d/'
 EXAMS = [
     dict(k='IP', name='ITパスポート', id='1dPPGGHTCJyFriaewMqnN9QljSjWGY9RSU8vhs0w-tkg', kai='令和3〜8年度の6回', n=600, extra=''),
@@ -202,7 +204,7 @@ def index():
 <h2 id="pdf">問題PDFの場所</h2>
 <p>シートの中の「問題PDF」が開けないときは、ここから開いてください。</p>
 <div class="tw"><table><thead><tr><th scope="col">試験</th><th scope="col">IPAの公開ページ</th></tr></thead><tbody>
-<tr><th scope="row">IP</th><td>2027年1月28日 19:00まで：{a('https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html', 'ITパスポート試験の専用サイト')}<br>2027年1月7日から（予定）：{a('https://itee.ipa.go.jp/exam/user/public/', '新しい申込サイト')}</td></tr>
+<tr><th scope="row">IP</th><td>2027年1月28日 19:00まで：{a('https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html', 'ITパスポート試験の専用サイト')}<br>2027年1月7日から（予定）：新しい申込サイト</td></tr>
 <tr><th scope="row">FE</th><td>{a('https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/index.html', '基本情報技術者試験の公開問題')}</td></tr>
 <tr><th scope="row">AP</th><td>{a('https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html', '過去問題（年度ごと）')}</td></tr></tbody></table></div>
 <p class="note" style="margin-top:12px"><b>ITパスポートを使う人へ</b><br>専用サイトは、2026年12月28日 18:00〜2027年1月5日 10:00にメンテナンスで止まり、2027年1月28日 19:00に終わります（{a(IPNEWS, 'IPAの発表')}）。その後は、シートのリンクから問題が開けなくなります。新しい場所が分かったら、このページを直します。</p>
